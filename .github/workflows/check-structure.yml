@@ -15,7 +15,7 @@ jobs:
       - name: Verify expected top-level folders exist
         run: |
           set -e
-          for d in 00_supporting_blocks 01_lna_60ghz_sg13g2 02_vco_60ghz_sg13g2 03_pa_driver_sg13g2 docs scripts; do
+          for d in 00_supporting_blocks 01_lna_77ghz_sg13g2 02_mixer_77ghz_sg13g2 03_pa_77ghz_sg13g2 04_lo_multiplier_sg13g2 05_baseband_vga_sg13g2 06_pll_vco_38ghz_sg13g2 07_transceiver_slice_top 08_esd_and_reliability tools_and_pdk_configs docs scripts; do
             if [ ! -d "$d" ]; then
               echo "Missing required folder: $d"
               exit 1
@@ -26,7 +26,7 @@ jobs:
       - name: Verify each block has the expected sub-structure
         run: |
           set -e
-          for b in 00_supporting_blocks 01_lna_60ghz_sg13g2 02_vco_60ghz_sg13g2 03_pa_driver_sg13g2; do
+          for b in 00_supporting_blocks 01_lna_77ghz_sg13g2 02_mixer_77ghz_sg13g2 03_pa_77ghz_sg13g2 04_lo_multiplier_sg13g2 05_baseband_vga_sg13g2 06_pll_vco_38ghz_sg13g2 07_transceiver_slice_top 08_esd_and_reliability; do
             for sub in schematics layout testbenches simulation_results docs measurements; do
               if [ ! -d "$b/$sub" ]; then
                 echo "Missing $b/$sub"
