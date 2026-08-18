@@ -1,15 +1,14 @@
 # scripts/sim — Simulation Helpers
 
-ngspice control, `.raw` file parsing, S-parameter extraction,
-openEMS run drivers, and parametric sweep orchestration.
+ngspice control, `.raw` file parsing, S-parameter extraction, openEMS run drivers, and parametric sweep orchestration for 77 GHz slice blocks.
 
 ## Inventory
 
 | Script | Status | Description |
-|--------|--------|-------------|
-| *(none yet)* | — | — |
+|---|---|---|
+| (none yet) | — | — |
 
-*(Add rows here as scripts are created.)*
+(Add rows here as scripts are created.)
 
 ## Planned utilities (parking lot)
 
@@ -21,5 +20,4 @@ openEMS run drivers, and parametric sweep orchestration.
 
 ## Dependencies
 
-All third-party deps must be listed in `requirements-sim.txt` (to be created).
-Current expected deps: `numpy`, `pandas`, `scipy` (optional for `.raw` parsing).
+All third-party deps must be listed in `requirements-sim.txt` (to be created). Current expected deps: `numpy`, `pandas`, `scipy` (optional for `.raw` parsing).

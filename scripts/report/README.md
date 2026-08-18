@@ -1,15 +1,14 @@
 # scripts/report — PDF & Figure Builders
 
-Publication-quality figure exporters and per-block PDF builders
-(design guides, datasheets, monthly progress reports).
+Publication-quality figure exporters and per-block PDF builders for 77 GHz automotive radar slice design guides, datasheets, and progress reports.
 
 ## Inventory
 
 | Script | Status | Description |
-|--------|--------|-------------|
-| *(none yet)* | — | — |
+|---|---|---|
+| (none yet) | — | — |
 
-*(Add rows here as scripts are created.)*
+(Add rows here as scripts are created.)
 
 ## Planned utilities (parking lot)
 
@@ -22,8 +21,7 @@ Publication-quality figure exporters and per-block PDF builders
 
 ## Font rule
 
-**DejaVu Sans / DejaVu Sans Mono — always.  NOT DM Sans.**
-DejaVu has full Unicode + math glyph coverage required for spec tables.
+DejaVu Sans / DejaVu Sans Mono — always. NOT DM Sans. DejaVu has full Unicode + math glyph coverage required for spec tables.
 
 ```python
 from reportlab.pdfbase import pdfmetrics

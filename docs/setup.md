@@ -5,6 +5,28 @@
 
 This guide is **purely additive**. It does not touch existing sky130 PDK installs, project folders, or schematics. Two upgrades are required (ngspice and KLayout); everything else you may already have stays as-is.
 
+## Note on Docker vs native flow
+
+Docker using `hpretl/iic-osic-tools:latest` is the golden reference flow for SG13G2 RF simulation. Native WSL2 is retained for scripts, documentation, and Git work. Record the container tag and PDK revision with each reported RF result.
+
+Working Docker command:
+
+```bash
+docker run --rm -it \
+  -e DISPLAY=$DISPLAY \
+  -v /tmp/.X11-unix:/tmp/.X11-unix \
+  -v /home/omar/silicoweave:/foss/designs/silicoweave \
+  hpretl/iic-osic-tools:latest --skip bash
+```
+
+Then select the PDK from the mounted design area:
+
+```bash
+cd /foss/designs/silicoweave && iic-pdk ihp-sg13g2
+```
+
+The native WSL2 flow remains useful for repository maintenance and local tooling, but simulation results used for the 77 GHz automotive radar slice should be reproducible in the Docker golden-reference flow.
+
 ---
 
 ## 0. Pre-flight: what you should already have
