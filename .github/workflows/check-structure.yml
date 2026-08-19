@@ -23,10 +23,25 @@ jobs:
           done
           echo "All required folders present."
 
-      - name: Verify each block has the expected sub-structure
+      - name: Verify 00_supporting_blocks sub-block layout
         run: |
           set -e
-          for b in 00_supporting_blocks 01_lna_77ghz_sg13g2 02_mixer_77ghz_sg13g2 03_pa_77ghz_sg13g2 04_lo_multiplier_sg13g2 05_baseband_vga_sg13g2 06_pll_vco_38ghz_sg13g2 07_transceiver_slice_top 08_esd_and_reliability; do
+          # 00_supporting_blocks uses a sub-block layout (00a, 00b, 00c) because
+          # the bandgap and LDO are also a standalone commercial deliverable.
+          for sb in 00a_bandgap_banba 00b_ldo_100mA 00c_bias_spi_otp; do
+            for sub in schematics layout testbenches simulation_results docs measurements; do
+              if [ ! -d "00_supporting_blocks/$sb/$sub" ]; then
+                echo "Missing 00_supporting_blocks/$sb/$sub"
+                exit 1
+              fi
+            done
+          done
+          echo "00_supporting_blocks sub-block structure OK."
+
+      - name: Verify each RF/analog block has the expected sub-structure
+        run: |
+          set -e
+          for b in 01_lna_77ghz_sg13g2 02_mixer_77ghz_sg13g2 03_pa_77ghz_sg13g2 04_lo_multiplier_sg13g2 05_baseband_vga_sg13g2 06_pll_vco_38ghz_sg13g2 07_transceiver_slice_top 08_esd_and_reliability; do
             for sub in schematics layout testbenches simulation_results docs measurements; do
               if [ ! -d "$b/$sub" ]; then
                 echo "Missing $b/$sub"
