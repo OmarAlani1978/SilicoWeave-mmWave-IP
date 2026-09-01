@@ -2,7 +2,7 @@
 
 ## 1. Problem statement
 
-Block 01 targets a compact 60 GHz low-noise amplifier in IHP’s SG13G2 SiGe BiCMOS process as the first element in a three-block V-band receive front-end reference: LNA, low-power mmWave VCO with PLL hooks, and PA driver with power detection.
+Block 01 targets a compact 60 GHz low-noise amplifier in IHP's SG13G2 SiGe BiCMOS process as the first element in a three-block V-band receive front-end reference: LNA, low-power mmWave VCO with PLL hooks, and PA driver with power detection.
 
 The primary objective of this document is to lock the working specification and the short list of architectural options before any schematic skeleton is created. Once approved, this decision record governs Block 01 schematic capture, layout, and documentation.
 
@@ -16,7 +16,7 @@ The three initial SilicoWeave mmWave IP blocks are planned as:
 
 These blocks are intended to be packaged and sold together as a V-band receive-front-end reference platform rather than as isolated IP fragments. That drives Block 01’s requirements: its band, gain, noise, and power targets must leave headroom and compatibility for Blocks 02 and 03, not just look good in isolation.
 
-For the first portfolio iteration, the reference band is the unlicensed 60 GHz range used for short-range wireless and radar-style front-ends.
+For the first portfolio iteration, the reference band is the unlicensed 60 GHz range used for short-range wireless and radar-style front-ends — targeting the underserved 60 GHz non-automotive niche (ISM-band presence/gesture sensing, in-cabin monitoring, industrial sensing) rather than the crowded 77/79 GHz automotive band or the more contested 5G FR2 / 802.11ad-ay mainstream markets.
 
 ## 3. Working specification for Block 01
 
@@ -29,17 +29,20 @@ This framing is more commercially credible than a flat “60–80 GHz” claim, 
 
 ### 3.2 Electrical targets at 60 GHz
 
-| Parameter | Target | Hard limit | Notes |
+These numbers are kept identical to the Block 01 README so the two documents never drift apart.
+
+| Parameter | Target | Stretch | Notes |
 |---|---:|---:|---|
-| Center frequency | 60 GHz | — | Aligned with V-band RX applications. |
-| Gain (S21) | 20 dB | >= 17 dB after extraction | Strong enough for a front-end anchor without forcing three stages by default. |
-| Noise figure | 3.5 dB | <= 4.0 dB | Competitive but realistic for a first SG13G2 LNA. |
-| DC power | 8 mW | <= 10 mW | Leaves budget for VCO and PA driver in the combined RX front-end. |
-| Input match (S11) | <= -10 dB | <= -10 dB | Over 57–66 GHz with 50 ohm source. |
-| Output match (S22) | <= -10 dB | <= -10 dB | Over 57–66 GHz into 50 ohm or representative next-stage load. |
-| Stability (K, mu) | > 1 | > 1 | From ~1 GHz to at least 100 GHz, unconditional stability. |
-| Linearity (IIP3) | about -10 to -15 dBm | — | Adequate for a practical RX front-end. |
-| Input P1dB | about -20 dBm | — | Typical LNA-class large-signal target. |
+| Gain (S21) | > 18 dB | > 22 dB | Two-stage cascode candidate |
+| Noise figure | < 4.0 dB | < 3.0 dB | Cold-bias / inductive degeneration |
+| DC power | < 10 mW | < 6 mW | Two-stage/1.2–1.5V precedent exists at 9–12mW in 130nm SiGe at V-band; <6mW stretch has no confirmed precedent found |
+| Input match (S11) | ≤ −10 dB | ≤ −15 dB | Over 57–66 GHz with 50 ohm source |
+| Output match (S22) | ≤ −10 dB | ≤ −15 dB | Over 57–66 GHz into 50 ohm or representative next-stage load |
+| Stability (K, B1) | K > 1, B1 > 0 | Unconditional | From ~1 GHz to at least 100 GHz |
+| Linearity (IIP3) | > −10 dBm | > −5 dBm | Adequate for a practical RX front-end |
+| Input P1dB | > −20 dBm | > −15 dBm | Typical LNA-class large-signal target |
+| Supply | 1.5 V | 1.2 V | Comfortably under npn13g2 BVCEO (1.4–1.6V) once split across a 2-device cascode |
+| Area (active) | < 0.4 mm² | < 0.3 mm² | Excluding pads |
 
 These numbers are tuned to favor first-pass success and reuse inside a modest-power RX chain rather than headline-grabbing standalone performance.
 
@@ -78,16 +81,16 @@ The recommended baseline architecture for Block 01 is **Topology D**:
 - Stage 1: common-emitter with inductive emitter degeneration, tuned for simultaneous noise and input match around 60 GHz.
 - Stage 2: CE-CB cascode, tuned for additional gain and improved reverse isolation.
 
-Three-stage designs are deliberately kept in reserve. If post-layout simulations indicate that a two-stage implementation cannot deliver at least about 17 dB gain at 60 GHz within the 10 mW power ceiling, a third stage may be introduced with a clear design-change note documenting the trade-offs.
+Three-stage designs are deliberately kept in reserve. If post-layout simulations indicate that a two-stage implementation cannot deliver at least about 18 dB gain at 60 GHz within the 10 mW power ceiling, a third stage may be introduced with a clear design-change note documenting the trade-offs.
 
 ## 6. Decision criteria and gates
 
 Before any transistor-level schematic is promoted beyond exploratory benches, the following criteria and gates apply:
 
 1. **Spec alignment.** For each candidate topology family (A–D), pre-layout simulations with realistic passives must report:
-   - Gain >= 20 dB at 60 GHz target and >= 18 dB over 57–66 GHz.
-   - NF <= 3.5 dB at 60 GHz target and <= 4 dB over 57–66 GHz.
-   - DC power <= 8 mW target and <= 10 mW worst case.
+   - Gain ≥ 18 dB at 60 GHz target and ≥ 22 dB stretch.
+   - NF ≤ 4.0 dB at 60 GHz target and ≤ 3.0 dB stretch.
+   - DC power ≤ 10 mW target and ≤ 6 mW stretch.
 
 2. **Stability.** All candidates must show unconditional stability from about 1 GHz to at least 100 GHz, with particular attention to the second stage for cascode variants.
 
@@ -109,7 +112,8 @@ Targeting a clean 57–66 GHz band with usable performance up to about 70 GHz al
 ## 8. Summary of locked decisions
 
 - Block 01’s **formal operating band** is 57–66 GHz, with usable performance targeted up to about 70 GHz.
-- The **spec targets at 60 GHz** are 20 dB gain, 3.5 dB NF, and 8 mW power, with clearly stated hard limits.
+- The **spec targets at 60 GHz** are > 18 dB gain, < 4.0 dB NF, and < 10 mW power, with stretch goals of > 22 dB gain, < 3.0 dB NF, and < 6 mW power.
 - The **baseline architecture** is a two-stage HBT LNA using a CE first stage with inductive emitter degeneration and a CE-CB cascode second stage.
 - Three-stage topologies are reserved as contingency if two stages cannot meet gain within the power ceiling after realistic extraction.
 - Architecture exploration will compare four topology families (A–D) under identical assumptions before any one topology becomes the schematic baseline.
+- Tapeout target is the EUROPRACTICE-brokered IHP SG13G2 standard MPW (paid, closed-source route), matching the README's revised commercial-IP tapeout decision — not the free/open IHP OpenMPW community shuttle.
