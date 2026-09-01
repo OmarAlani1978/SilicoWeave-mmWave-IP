@@ -24,7 +24,7 @@ A reference-grade integer-N PLL operating in the 15–20 GHz range, paired with 
 | 60 GHz multiplier power | Minimized, secondary to robust LO | — | |
 | Lock time | Compatible with presence-sensing chirps | — | |
 | Supply | 1.5 V | 1.2 V | Shared with Blocks 01–03 |
-| Area | OpenMPW-shuttle compatible | — | No aggressive optimization in v1 |
+| Area | EUROPRACTICE standard-MPW compatible | — | No aggressive optimization in v1 |
 
 ## Sub-blocks
 
