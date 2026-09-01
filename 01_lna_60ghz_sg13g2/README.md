@@ -2,8 +2,6 @@
 
 **Status:** 🟡 Design starting · First headline block of the SilicoWeave mmWave IP portfolio.
 
-**Revision note:** Updated to align market framing, tapeout route, and power target with SilicoWeave's commercial IP-licensing strategy and available process/precedent data. See "Basis for changes" at the end of this document.
-
 ## Goal
 
 A silicon-proven, low-power 60 GHz LNA on IHP SG13G2 SiGe BiCMOS, targeting the underserved 60 GHz non-automotive niche — ISM-band presence/gesture sensing, in-cabin monitoring, industrial sensing, and short-range mmWave radar receivers — rather than the crowded 77/79 GHz automotive band or the more contested 5G FR2 / 802.11ad-ay mainstream markets. Positioned for fabless RF startups, research spinoffs, and niche instrumentation buyers, consistent with the portfolio roadmap.
@@ -54,10 +52,4 @@ A silicon-proven, low-power 60 GHz LNA on IHP SG13G2 SiGe BiCMOS, targeting the 
 - GeMiC 2025 / IEEE RFIC papers on 130 nm SiGe BiCMOS V-band LNAs — specific citations still to be added during architecture phase
 - IRDS 2024 Outside System Connectivity benchmark circuits
 
----
-
-## Basis for changes (this revision)
-
-1. **Tapeout route.** IHP's free/OpenMPW SG13G2 shuttle is funded by the German FMD-QNC public project for non-commercial use, submits via public GitHub PR, and expects open-sourced results — incompatible with a paid-license IP business. Switched to the standard paid EUROPRACTICE track. A cheaper "closed-source" discount tier also exists (€5,840/€4,964 per mm²) but runs through the same Open Silicon MPW Program Participation Agreement as the open-source track; terms not independently verified, so not used as the default here — worth checking directly if the cost difference matters enough to pursue.
-2. **Market framing.** Reverted to the roadmap's original "underserved niche" positioning (60GHz sensing/gesture/in-cabin/industrial) instead of 5G FR2/802.11ad-ay, which pulls toward more contested, standards-body-driven markets the roadmap explicitly argued against competing in.
-3. **DC power target.** Kept at <10mW/<6mW rather than loosened. Earlier caution was based on a 3-stage/3.3V SG13G2 precedent (43mW) — the wrong comparable. Better-matched precedent (2-stage cascode, 1.2–1.5V, V-band, 130nm SiGe) lands at 9.2–12mW across three independent published designs, which supports <10mW directly. <6mW stretch remains unconfirmed by anything found — kept as a stretch goal, not implied as demonstrated.
+For the reasoning behind the market framing, tapeout route, and power target above, see the revision history in [`docs/architecture.md`](./docs/architecture.md#9-revision-history).
