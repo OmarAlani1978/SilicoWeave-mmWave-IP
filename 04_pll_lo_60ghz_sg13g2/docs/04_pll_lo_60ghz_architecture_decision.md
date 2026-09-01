@@ -22,7 +22,7 @@ Performance targets (v1, "reference-grade"):
 - Power:
   - PLL core (15–20 GHz): ~10–30 mW target.
   - 60 GHz multiplier/ILFD: minimized but secondary to achieving robust LO at 60 GHz.
-- Area: compatible with IHP OpenMPW shuttle cost; no aggressive area optimization in v1.
+- Area: compatible with the EUROPRACTICE-brokered IHP SG13G2 standard-MPW shuttle cost; no aggressive area optimization in v1.
 
 ## 3. Architecture decision
 
@@ -100,5 +100,5 @@ Phase 3 – Integration:
 - Secondary use: standalone PLL IP for mid-GHz bands and custom 60 GHz front-ends.
 
 Roadmap:
-- v1: open-source reference design for IHP OpenMPW, focused on presence sensing.
+- v1: reference design and documentation published openly on GitHub (Apache-2.0 designs, CC BY 4.0 docs), focused on presence sensing. Tapeout via the EUROPRACTICE-brokered IHP SG13G2 standard MPW route (paid, closed-source), consistent with Blocks 01–03's commercial-IP tapeout decision — not the free/open IHP OpenMPW community shuttle, which expects results to be open-sourced.
 - v2+: improved phase noise, power, and optional fractional-N or multi-band support.
