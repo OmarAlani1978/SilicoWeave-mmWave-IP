@@ -4,7 +4,7 @@
 
 This repository is the public engineering home of **SilicoWeave**, a small ASIC design studio focused on **low-power mmWave IP blocks** on the [IHP SG13G2](https://github.com/IHP-GmbH/IHP-Open-PDK) 130 nm SiGe BiCMOS process (HBT fT/fmax = 250/340 GHz, with X-Fab production path).
 
-The goal is silicon-proven reference IP for V-band (24–57 GHz) and W-band front-ends, paired with full design methodology, testbenches, measurement data, and integration kits.
+The goal is silicon-proven reference IP for the underserved 60 GHz V-band non-automotive niche — 57–66 GHz, with margin to 50–70 GHz — covering ISM-band presence/gesture sensing, in-cabin monitoring, industrial sensing, and short-range mmWave radar/links, rather than the crowded 77/79 GHz automotive band or the more contested 5G FR2 / 802.11ad-ay mainstream markets. All of it is paired with full design methodology, testbenches, measurement data, and integration kits.
 
 ---
 
@@ -13,7 +13,7 @@ The goal is silicon-proven reference IP for V-band (24–57 GHz) and W-band fron
 - **High-fT SiGe HBTs** (npn13G2: fT 250 GHz / fmax 340 GHz) — the right device class for low-noise, low-phase-noise mmWave circuits.
 - **Open PDK** with KLayout / xschem / ngspice / magic / netgen flow — fully reproducible, no NDA for the development phase.
 - **Production foundry path** via X-Fab's 2024 license of the IHP 130 nm SiGe BiCMOS platform — IP designed here is production-portable.
-- **Affordable open-source MPW** — IHP OpenMPW shuttles at €2,800/mm² on the SG13G2 process make silicon validation accessible for an early-stage IP supplier.
+- **Production-viable MPW access** — EUROPRACTICE-brokered IHP SG13G2 standard MPW shuttles (closed-source, proprietary route; ~€6,205–7,300/mm² depending on eligibility) give an early-stage IP supplier a silicon-validation path compatible with a paid-license IP business — distinct from the free/open IHP OpenMPW community shuttle, which expects designs and results to be open-sourced.
 
 ---
 
