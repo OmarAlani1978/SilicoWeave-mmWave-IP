@@ -117,3 +117,11 @@ Targeting a clean 57–66 GHz band with usable performance up to about 70 GHz al
 - Three-stage topologies are reserved as contingency if two stages cannot meet gain within the power ceiling after realistic extraction.
 - Architecture exploration will compare four topology families (A–D) under identical assumptions before any one topology becomes the schematic baseline.
 - Tapeout target is the EUROPRACTICE-brokered IHP SG13G2 standard MPW (paid, closed-source route), matching the README's revised commercial-IP tapeout decision — not the free/open IHP OpenMPW community shuttle.
+
+## 9. Revision history
+
+**Rev 2 (current).** Three changes were made after the initial draft, based on process/precedent data and SilicoWeave's commercial IP-licensing strategy:
+
+1. **Tapeout route.** IHP's free/OpenMPW SG13G2 shuttle is funded by the German FMD-QNC public project for non-commercial use, submits via public GitHub PR, and expects open-sourced results — incompatible with a paid-license IP business. Switched to the standard paid EUROPRACTICE track (see Section 8). A cheaper "closed-source" discount tier also exists (€5,840/€4,964 per mm²) but runs through the same Open Silicon MPW Program Participation Agreement as the open-source track; terms not independently verified, so not used as the default here — worth checking directly if the cost difference matters enough to pursue.
+2. **Market framing.** Reverted to the roadmap's original "underserved niche" positioning (60GHz sensing/gesture/in-cabin/industrial) instead of 5G FR2/802.11ad-ay, which pulls toward more contested, standards-body-driven markets the roadmap explicitly argued against competing in.
+3. **DC power target.** Kept at <10mW/<6mW rather than loosened. Earlier caution was based on a 3-stage/3.3V SG13G2 precedent (43mW) — the wrong comparable. Better-matched precedent (2-stage cascode, 1.2–1.5V, V-band, 130nm SiGe) lands at 9.2–12mW across three independent published designs, which supports <10mW directly. <6mW stretch remains unconfirmed by anything found — kept as a stretch goal, not implied as demonstrated.
