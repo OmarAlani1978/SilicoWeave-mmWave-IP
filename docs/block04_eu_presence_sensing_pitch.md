@@ -36,7 +36,7 @@ Key characteristics:
 - Phase 2: paid design-services projects to:
   - Tune Block 04 to a partner's chirp and LO requirements.
   - Integrate with custom antennas, packages, or additional RF blocks.
-  - Prepare shuttle-ready GDS for IHP OpenMPW runs.
+  - Prepare shuttle-ready GDS for the EUROPRACTICE-brokered IHP SG13G2 standard MPW route (paid-license compatible, consistent with Blocks 01–03) — not the free/open IHP OpenMPW community shuttle.
 
-Contact: [omar@eastgatex.com](mailto:omar@eastgatex.com)
+Contact: [omar@silicoweave.com](mailto:omar@silicoweave.com)
 Location: Brussels, Belgium – serving Benelux, wider EU, then global projects.
